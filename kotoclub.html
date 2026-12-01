@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>КотоКлуб — маленький мир больших мурчаний</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Comfortaa:wght@500;600;700&display=swap');
+:root{--ink:#302747;--muted:#766d8c;--pink:#ff8fbd;--lilac:#b8a4ff;--cream:#fffaf4;--mint:#b8eadc;--yellow:#ffe18b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);font-family:Nunito,system-ui,sans-serif;background:var(--cream);overflow-x:hidden}
+.bg-shape{position:absolute;border-radius:50%;filter:blur(1px);z-index:-1;opacity:.55}.s1{width:280px;height:280px;background:#ffe0ef;top:80px;left:-120px}.s2{width:360px;height:360px;background:#e5ddff;top:600px;right:-170px}
+nav{display:flex;align-items:center;justify-content:space-between;max-width:1120px;margin:auto;padding:22px 24px}.logo{font-family:Comfortaa,sans-serif;font-weight:700;font-size:1.35rem;display:flex;align-items:center;gap:9px}.logo-mark{display:grid;place-items:center;width:39px;height:39px;border-radius:14px;background:var(--pink);transform:rotate(-7deg);font-size:22px}.navlinks{display:flex;gap:25px;align-items:center}.navlinks a{color:var(--muted);text-decoration:none;font-weight:800;font-size:.95rem}.navlinks a:hover{color:#e35e9c}.pill{border:0;background:var(--ink);color:white;padding:12px 19px;border-radius:99px;font:800 .95rem Nunito;cursor:pointer;box-shadow:0 6px 0 #211a35;transition:.18s}.pill:hover{transform:translateY(-2px);box-shadow:0 8px 0 #211a35}
+.hero{max-width:1120px;margin:42px auto 80px;padding:0 24px;display:grid;grid-template-columns:1.04fr .96fr;align-items:center;gap:25px}.eyebrow{display:inline-flex;align-items:center;gap:8px;background:white;border:1px solid #f1e7f2;border-radius:99px;padding:8px 14px;font-weight:800;color:#a35b8b;font-size:.82rem}.hero h1{font:700 clamp(2.7rem,6vw,5.25rem)/1.08 Comfortaa,sans-serif;letter-spacing:-3px;margin:22px 0}.hero h1 span{color:#e76fa8;position:relative}.hero p{font-size:1.12rem;line-height:1.8;color:var(--muted);max-width:510px}.hero-actions{display:flex;gap:14px;align-items:center;margin-top:27px;flex-wrap:wrap}.secondary{background:white;color:var(--ink);box-shadow:0 5px 0 #e7dce9}.secondary:hover{box-shadow:0 7px 0 #e7dce9}.hero-art{position:relative;min-height:400px;display:grid;place-items:center}.blob{width:min(390px,85vw);height:350px;background:linear-gradient(145deg,#ffd8e9,#e6dcff);border-radius:46% 54% 60% 40% / 48% 42% 58% 52%;display:grid;place-items:center;transform:rotate(5deg);position:relative}.cat-photo{width:285px;height:285px;border-radius:50%;object-fit:cover;border:12px solid white;box-shadow:0 20px 50px #9a72a544;transform:rotate(-5deg)}.float{position:absolute;background:white;border-radius:18px;padding:13px 17px;box-shadow:0 12px 35px #6b4c7b20;font-weight:900}.f1{top:40px;left:2px;transform:rotate(-8deg)}.f2{right:0;bottom:40px;transform:rotate(7deg)}.spark{position:absolute;font-size:30px}
+.section{max-width:1120px;margin:0 auto 95px;padding:0 24px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:28px}.section h2{font:700 clamp(2rem,4vw,3rem) Comfortaa,sans-serif;letter-spacing:-1.5px;margin:0}.section-head p{color:var(--muted);margin:10px 0 0}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.cat-card{background:white;border:1px solid #f0e8f2;border-radius:27px;padding:15px;box-shadow:0 10px 35px #4e36570a;transition:.25s;overflow:hidden}.cat-card:hover{transform:translateY(-7px) rotate(-.5deg);box-shadow:0 18px 40px #4e365718}.cat-card img{width:100%;height:220px;object-fit:cover;border-radius:19px;background:#f4eaf5}.card-info{padding:15px 7px 6px}.tag{display:inline-block;background:#f9e7f2;color:#b25188;padding:5px 10px;border-radius:99px;font-size:.75rem;font-weight:900}.cat-card h3{font:700 1.35rem Comfortaa;margin:12px 0 7px}.cat-card p{color:var(--muted);line-height:1.65;margin:0;font-size:.95rem}
+.fun{background:#302747;color:white;border-radius:35px;padding:45px;display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;position:relative;overflow:hidden}.fun:after{content:"🐾";position:absolute;font-size:190px;right:-20px;bottom:-80px;opacity:.06}.fun h2{font:700 clamp(2rem,4vw,3rem) Comfortaa;margin:0 0 14px}.fun p{color:#d5cde5;line-height:1.7}.quizbox{background:#fffaf4;color:var(--ink);border-radius:25px;padding:25px;position:relative;z-index:1}.quizbox h3{margin:0 0 15px;font:700 1.3rem Comfortaa}.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px}.answer{border:2px solid #eee4f1;background:white;border-radius:14px;padding:12px;font:800 .9rem Nunito;cursor:pointer;color:var(--ink)}.answer:hover,.answer.selected{border-color:var(--pink);background:#fff0f7}.result{margin-top:14px;background:#f0eaff;border-radius:15px;padding:14px;font-weight:800;display:none}
+.footer{max-width:1120px;margin:auto;padding:0 24px 35px;display:flex;justify-content:space-between;gap:20px;color:var(--muted);font-size:.9rem}.footer strong{color:var(--ink)}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,130px);background:#302747;color:white;padding:14px 22px;border-radius:99px;box-shadow:0 10px 35px #30274744;font-weight:800;transition:.4s;z-index:10}.toast.show{transform:translate(-50%,0)}
+@media(max-width:800px){.hero{grid-template-columns:1fr;text-align:center;margin-top:25px}.hero p{margin:auto}.hero-actions{justify-content:center}.hero-art{min-height:330px}.blob{height:300px}.cat-photo{width:240px;height:240px}.cards{grid-template-columns:1fr 1fr}.section-head{align-items:start;flex-direction:column}.fun{grid-template-columns:1fr;padding:30px}.navlinks{gap:12px}.navlinks a{font-size:.8rem}.navlinks .pill{display:none}}
+@media(max-width:520px){.cards{grid-template-columns:1fr}.cat-card img{height:230px}.hero h1{letter-spacing:-2px}.navlinks a:nth-child(2){display:none}.footer{flex-direction:column;text-align:center}}
+</style>
+</head>
+<body>
+<div class="bg-shape s1"></div><div class="bg-shape s2"></div>
+<nav>
+  <div class="logo"><span class="logo-mark">🐾</span> КотоКлуб</div>
+  <div class="navlinks"><a href="#cats">Котики</a><a href="#quiz">Тест</a><a href="#about">О проекте</a><button class="pill" onclick="surprise()">Мур-момент ✨</button></div>
+</nav>
+<main>
+<section class="hero">
+  <div>
+    <div class="eyebrow">✦ уютная интернет-вселенная</div>
+    <h1>Мир стал бы<br>лучше, если бы<br><span>в нём было</span><br>больше котиков.</h1>
+    <p>Маленький сайт с большим количеством пушистого счастья. Здесь можно познакомиться с кото-персонажами, пройти тест и поймать немного мурчания.</p>
+    <div class="hero-actions"><a class="pill" href="#cats" style="text-decoration:none">Знакомиться с котами →</a><button class="pill secondary" onclick="surprise()">Мне нужен позитив ☁️</button></div>
+  </div>
+  <div class="hero-art">
+    <div class="blob"><img class="cat-photo" src="https://images.unsplash.com/photo-1573865526739-10659L4?auto=format&fit=crop&w=700&q=85" alt="Милый котик" onerror="this.src='https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=700&q=85'"></div>
+    <div class="float f1">мяу! 💗</div><div class="float f2">100% пушистости</div><span class="spark" style="top:65px;right:35px">✦</span><span class="spark" style="bottom:55px;left:35px">♡</span>
+  </div>
+</section>
+<section class="section" id="cats">
+  <div class="section-head"><div><h2>Знакомься, это наши звёзды 🐈</h2><p>У каждого котика свой характер и суперсила.</p></div><span class="eyebrow">котопедия · выпуск №01</span></div>
+  <div class="cards">
+    <article class="cat-card"><img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=700&q=85" alt="Рыжий кот"><div class="card-info"><span class="tag">☀️ солнечный</span><h3>Персик</h3><p>Обожает тёплые пледы, вкусняшки и быть главным героем каждой фотографии.</p></div></article>
+    <article class="cat-card"><img src="https://images.unsplash.com/photo-151猫?auto=format&fit=crop&w=700&q=85" alt="Котик" onerror="this.src='https://images.unsplash.com/photo-1533738363-b7f9aef128ce?auto=format&fit=crop&w=700&q=85'"><div class="card-info"><span class="tag">🌙 загадочный</span><h3>Пиксель</h3><p>Ночной геймер. Может смотреть на курсор мышки часами и знает все секретные уровни.</p></div></article>
+    <article class="cat-card"><img src="https://images.unsplash.com/photo-1495360010541-f48722b34f7d?auto=format&fit=crop&w=700&q=85" alt="Белый кот"><div class="card-info"><span class="tag">🍡 нежный</span><h3>Моти</h3><p>Мягкий, как облачко. Его талант — превращать обычный день в уютный праздник.</p></div></article>
+  </div>
+</section>
+<section class="section" id="quiz">
+  <div class="fun">
+    <div><span class="eyebrow">тест на кото-совместимость</span><h2>Какой ты<br>котик сегодня?</h2><p>Выбери настроение — и узнай своего внутреннего пушистика. Научность? 0%. Милота? 100%.</p></div>
+    <div class="quizbox"><h3>Твой идеальный выходной:</h3><div class="answers"><button class="answer" onclick="choose(this,'Сонный кот ☁️','Твой девиз: сначала поспать, потом ещё поспать. Береги свой уют!')">🛌 Спать и отдыхать</button><button class="answer" onclick="choose(this,'Кот-исследователь 🔎','Ты любопытный котик! Мир полон интересных штук — исследуй его.')">🧭 Приключения</button><button class="answer" onclick="choose(this,'Кот-художник 🎨','Творчество — твоя суперсила. Добавляй в мир больше красивого!')">🎨 Творить</button><button class="answer" onclick="choose(this,'Кот-компаньон 💞','Ты умеешь делать день других людей теплее. Это настоящий талант.')">🍿 Быть с друзьями</button></div><div class="result" id="result"></div></div>
+  </div>
+</section>
+<section class="section" id="about" style="text-align:center;max-width:760px"><span class="eyebrow">сделано с любовью и лапками</span><h2 style="margin:18px 0">Немного котиков.<br>Много хорошего настроения.</h2><p style="color:var(--muted);line-height:1.8">Этот мини-проект — напоминание, что веб может быть не только полезным, но и красивым, добрым и весёлым. А ещё это отличный повод потренироваться в HTML, CSS и JavaScript ✨</p><button class="pill" onclick="surprise()">Нажми для мурчания 🐾</button></section>
+</main>
+<footer class="footer"><div><strong>КотоКлуб</strong> · интернет с мягкими лапками</div><div>Сверстано с 💗 и щепоткой мяу</div></footer>
+<div class="toast" id="toast">Ты великолепна. Мяу! 🐈</div>
+<script>
+function choose(btn,title,desc){document.querySelectorAll('.answer').forEach(x=>x.classList.remove('selected'));btn.classList.add('selected');const r=document.getElementById('result');r.style.display='block';r.innerHTML='<strong>'+title+'</strong><br>'+desc;}
+const messages=['Ты сегодня главная пушистая звезда! ✨','Пусть день будет мягким, как кото-пузико ☁️','Напоминание: ты умница, а котики это одобряют 🐾','В мире точно есть котик, который гордится тобой 💗','Мяу = обнимашки на кошачьем языке 🌸'];
+function surprise(){const t=document.getElementById('toast');t.textContent=messages[Math.floor(Math.random()*messages.length)];t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2800);}
+</script>
+</body>
+</html>
